@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heritage High School yearbooks</title>
+<meta name="description" content="An online yearbook library for Heritage High School in Monroeville, Indiana: every Lantern yearbook from 1969 to 1988, plus older books from Hoagland and Monroeville high schools and Heritage Junior High. Pick a year by its cover to read the whole book page by page with zoom, or search a name across all the books. Looks like walls of book covers on school blue and red. Also known as a yearbook archive, digital library or flipbook reader.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Libre+Franklin:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--wall:light-dark(#1c3f94,#132a63);--wall2:light-dark(#16337a,#0e1f4b);--on:#fff;--soft:#d5def5;--bg:light-dark(#fff,#0d1220);--ink:light-dark(#141a2b,#eef1f9);--mute:light-dark(#4d566d,#aab3c9);--line:light-dark(#d4d9e6,#2b3450);--red:light-dark(#c4172c,#a51326);--link:light-dark(#1c3f94,#9db8ff);--mark:#ffe14d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1240px;margin:auto;padding-inline:clamp(16px,3.5vw,40px)}
+h1,h2,.yr{font-family:"Alfa Slab One",Rockwell,"Roboto Slab",serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+a{color:var(--link)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+mark{background:var(--mark);color:#141a2b;padding:0 2px}
+
+/* wall */
+.wall{background:var(--wall);color:var(--on);padding-block:clamp(24px,4vw,44px) clamp(36px,6vw,68px)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:20px 40px;align-items:end;margin-bottom:clamp(22px,3vw,34px)}
+h1{font-size:clamp(32px,5vw,52px)}
+.top p a{color:#fff}.top p{margin:10px 0 0;color:var(--soft);max-width:56ch}
+form.find{display:flex;background:#fff;border-radius:6px;overflow:hidden}
+form.find:focus-within{outline:3px solid var(--mark);outline-offset:2px}
+form.find input{flex:1;border:0;background:none;color:#141a2b;padding:0 14px;height:50px;font-size:17px;outline:0}
+form.find input::placeholder{color:#5b647a}
+form.find button{border:0;background:var(--red);color:#fff;font-weight:700;padding:0 20px;min-height:50px}
+.try{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:6px;font-size:15px;color:var(--soft);align-items:center}
+.try button{background:none;border:0;padding:0;min-height:44px;color:#fff;text-decoration:underline;text-underline-offset:3px}
+label.sr,.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.books{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:30px clamp(16px,2.4vw,30px)}
+.books a{display:block;color:#fff;text-decoration:none}
+.books img{display:block;width:100%;height:auto;aspect-ratio:440/578;object-fit:cover;background:var(--wall2);border-radius:2px 4px 4px 2px;box-shadow:0 1px 1px #0005,0 10px 22px -6px #0009;transition:transform .18s}
+.books a:hover img{transform:translateY(-6px)}
+.yr{display:block;font-size:30px;margin-top:14px}
+.books small{display:block;font-size:14px;line-height:1.35;color:var(--soft);margin-top:4px}
+@media(min-width:1000px){.books{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.books{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.yr{font-size:26px}}
+@media(prefers-reduced-motion:reduce){.books img{transition:none}.books a:hover img{transform:none}}
+
+/* results */
+#res{background:var(--bg);color:var(--ink);padding-block:10px 48px}
+.bar{position:sticky;top:0;z-index:1;background:var(--bg);padding-block:10px}
+.bar .b{background:var(--wall)}.bar .b:hover{background:var(--wall2)}
+#rt{font-size:clamp(24px,3.2vw,34px);margin-top:8px}
+.txt{background:none;border:0;padding:0;min-height:44px;color:var(--link);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.hint{color:var(--mute);margin:4px 0 0;max-width:68ch}
+.grp{display:grid;grid-template-columns:92px minmax(0,1fr);gap:20px;border-top:1px solid var(--line);padding-block:20px;margin-top:20px}
+.grp img{width:100%;display:block;box-shadow:0 4px 12px -4px #0008}
+.grp h3 small{font:600 16px/1.3 "Libre Franklin",system-ui,sans-serif;color:var(--mute);margin-left:6px}
+.grp h3{font:400 24px/1.1 "Alfa Slab One",Rockwell,serif;margin:0 0 6px}
+.hit{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;padding:10px 0;min-height:44px;color:inherit;text-decoration:none;border-top:1px solid var(--line)}
+.grp h3+.hit{border-top:0}
+.hit b{color:var(--link);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.hit span{overflow-wrap:anywhere}
+@media(max-width:520px){.grp{grid-template-columns:minmax(0,1fr)}.grp img{display:none}.hit{grid-template-columns:74px minmax(0,1fr)}}
+
+/* lower */
+.later{padding-block:clamp(36px,5vw,60px)}
+.later .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 56px}
+.later h2,.before h2{font-size:clamp(28px,3.6vw,40px)}
+.later p{margin:0 0 14px;max-width:64ch}
+.before{background:var(--red);color:#fff;padding-block:clamp(36px,5vw,60px)}
+.before a{color:#fff}
+.before .in>p{max-width:64ch;margin:12px 0 26px}
+.shelf{border-top:1px solid #ffffff59;padding-top:20px;margin-top:30px}
+.shelf h3{margin:0 0 18px;font:400 24px/1.15 "Alfa Slab One",Rockwell,serif}
+.shelf h3 span{display:block;font:italic 400 16px/1.5 "Libre Franklin",system-ui,sans-serif}
+.shelf .books{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:22px 18px}
+.shelf .books img{aspect-ratio:300/400;background:#7d0e1c}
+.shelf .yr{font-size:20px;margin-top:10px}
+@media(max-width:520px){.shelf .books{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px}}
+@media(max-width:760px){.later .in{grid-template-columns:minmax(0,1fr)}}
+
+/* reader */
+#rd{position:fixed;inset:0;background:#10131c;color:#f3f5fa;display:grid;grid-template-rows:auto minmax(0,1fr) auto;z-index:5}
+#rd header,#rd footer{display:flex;align-items:center;gap:8px 14px;padding:6px clamp(10px,2vw,22px);background:#0b0d14}
+#rd header{flex-wrap:wrap}
+#rd a{color:#fff}
+#rd h2{font-size:22px}
+.b{background:#262c3d;border:0;border-radius:6px;min-width:44px;height:44px;padding:0 14px;color:#fff;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;white-space:nowrap}
+.b:hover{background:#38415a}.b:disabled{opacity:.35;cursor:default}
+.b svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#in{display:flex;align-items:center;gap:6px;margin-left:auto}
+#in input{height:44px;width:190px;border:0;border-radius:6px;background:#fff;color:#141a2b;padding:0 12px;font-size:16px}
+#mv{display:flex;gap:6px}#mv[hidden]{display:none}
+#in output{font-size:14px;color:#c8cfdf;white-space:nowrap}
+#note{flex-basis:100%;margin:0;font-size:14px;color:#ffe9a8;padding-bottom:4px}
+#trk{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}#trk:focus-visible{outline:0}
+#trk::-webkit-scrollbar{display:none}
+#trk.z{overflow:hidden}
+.sp{flex:0 0 100%;height:100%;display:flex;scroll-snap-align:center;scroll-snap-stop:always;overflow:hidden;padding:10px}
+.z .sp{overflow:auto;cursor:grab}.z .sp.drag{cursor:grabbing;user-select:none}
+.rw{margin:auto;position:relative;flex:none}
+.pr{position:absolute;left:50%;top:50%;display:flex;box-shadow:0 8px 40px #000a}
+.pg{position:relative;overflow:hidden;background:#dfe1e6;flex:none}
+.pg img{position:absolute;left:0;max-width:none;opacity:0;transition:opacity .15s;-webkit-user-drag:none;user-select:none}
+.pg img.ok{opacity:1}
+.pg i{position:absolute;background:#ffe14d;mix-blend-mode:multiply;outline:2px solid #e8a900;border-radius:2px}
+.pg p{position:absolute;inset:0;margin:0;display:grid;place-items:center;color:#4d566d;font-size:15px;text-align:center;padding:12px}
+#rd footer{justify-content:center}
+#rng{flex:1;max-width:560px;height:44px;accent-color:#ff4a5f;margin:0}
+#lab{min-width:138px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums;font-size:15px;line-height:1.25}
+@media(max-width:720px){#in{order:3;flex-basis:100%;margin:0}#in input{flex:1;width:auto}.w{display:none}#lab{min-width:92px;font-size:14px}#rd footer{gap:6px;padding-inline:8px}#rd header{gap:6px 10px}#src{margin-left:auto}.b{padding:0 11px}}
+</style>
+</head>
+<body>
+<main id="home">
+<section class="wall"><div class="in">
+ <div class="top">
+  <div><h1>Heritage High School yearbooks</h1><p>Every <i>Lantern</i> from 1969 to 1988. Pick a cover to read the whole book. <a href="#before" id="jb">Hoagland, Monroeville and Junior High books</a> are below.</p></div>
+  <div>
+   <form class="find" id="sf" role="search"><label class="sr" for="q">Search all the yearbooks</label><input id="q" type="search" placeholder="Search a name or topic" autocomplete="off" enterkeyhint="search"><button>Search</button></form>
+   <div class="try" id="try"><span>Try</span></div>
+  </div>
+ </div>
+ <ul class="books" id="wall"></ul>
+</div></section>
+<section id="res" hidden><div class="in"><div class="bar"><button class="b" id="clr" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back to covers</button></div><h2 id="rt" aria-live="polite"></h2><p class="hint" id="rn"></p><div id="rl"></div></div></section>
+<section class="before" id="before"><div class="in">
+ <h2>Before Heritage, and next door</h2>
+ <p>Heritage opened for the 1968–69 school year, when Hoagland and Monroeville high schools merged. Their yearbooks are here too, along with three from Heritage Junior High.</p>
+ <div id="sch"></div>
+</div></section>
+<section class="later"><div class="in">
+ <h2>Looking for 1989 or later?</h2>
+ <div>
+  <p>No free scans of those years turned up. The printed books do exist: the library’s catalog notes for the <i>Lantern</i> run through volume 46, from 2015.</p>
+  <p>The Allen County Public Library Genealogy Center in Fort Wayne supplied all but one of the books on this page, so it is the best place to ask about newer ones: (260) 421-1225 or genealogy@acpl.info.</p>
+  <p>The scans come from the Internet Archive, where every book can also be downloaded. The 1971 <i>Lantern</i> is the exception. It comes from a Classmates.com scan that a volunteer posted there.</p>
+ </div>
+</div></section>
+</main>
+
+<div id="rd" hidden role="region" aria-label="Yearbook reader">
+ <header>
+  <a class="b" href="#all" id="bk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span id="bkt">All years</span></a>
+  <h2 id="rh"></h2>
+  <a id="src" href="#">Original scan</a>
+  <form id="in" role="search"><label class="sr" for="bq">Search this book</label><input id="bq" type="search" placeholder="Search this book" autocomplete="off" enterkeyhint="search"><output id="bn"></output><span id="mv" hidden><button class="b" id="bpv" type="button" aria-label="Previous match"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="b" id="bnx" type="button">Next match</button></span></form>
+  <p id="note" hidden></p>
+ </header>
+ <div id="trk" tabindex="0" aria-label="Pages. Use the left and right arrow keys to turn them."></div>
+ <footer>
+  <button class="b" id="pv" type="button" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <label class="sr" for="rng">Page</label><input id="rng" type="range" min="0" value="0">
+  <span id="lab" aria-live="polite"></span>
+  <button class="b" id="nx" type="button" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button class="b" id="zm" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6M10.5 7.5v6"/></svg><span class="w" id="zt">Zoom</span></button>
+  <button class="b" id="ro" type="button" aria-label="Rotate the page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5"/></svg><span class="w">Rotate</span></button>
+ </footer>
+</div>
+
+<script>
+{
+const $=i=>document.getElementById(i),IA='https://archive.org/details/';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// theme lines are printed on the covers themselves
+const THEME={1972:'You Wouldn’t Believe It!',1973:'Signs of Life',1976:'Once in a lifetime chance',1978:'We changed the shape of things',1979:'Holding our own',1982:'Naturally Us',1984:'Getting Our Act Together',1986:'One Step Closer',1987:'Our own image',1988:'Our little corner of the world'};
+const NOTE={71:'This copy is missing a few pages, around 28–29 and 62–66.',77:'The class photos and ads in this book were printed sideways. Use the rotate button at the bottom to turn them.',73:'The library’s copy is missing pages 84–85, 97–112 and 125–126.',h1939:'One school act pictured in this book was performed in blackface. The scan is shown complete, as printed.',h1968:'The last Ship’s Log. Photos and news of past graduating classes start on page 143.',m1912:'The 1911 and 1912 books together, from a photocopy. The blank backs of the pages are left out.'};
+const rg=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+// id: the name in the link; f: its file name in c/, t/, w/ and p/; src: its Internet Archive id
+const SET=[
+ {k:'heritage',school:'Heritage High School',title:'Lantern',books:rg(1969,1988).map(y=>({id:String(y),f:String(y).slice(2),y,src:y===1971?'classmates-yearbook-18389-1971-heritage-high-school':`lantern${y}heri`}))},
+ {k:'hoagland',school:'Hoagland High School',title:'Ship’s Log',books:[1939,1947,...rg(1952,1968)].map(y=>({id:'hoagland-'+y,f:'h'+y,y,src:`shipslog${y}hoag`}))},
+ {k:'monroeville',school:'Monroeville High School',title:'The Viking',books:[1912,1938,1941,1950,1954,1958,1962,1966,1967,1968].map(y=>({id:'monroeville-'+y,f:'m'+y,y,...(y===1912?{label:'1911–12',title:'Echo',src:'echo_19111912monr'}:{src:`viking${y}monr`,...(y===1941&&{title:'The Cub'})})}))},
+ {k:'junior',school:'Heritage Junior High',title:'Just Once More',books:[1980,1981,1982].map(y=>({id:'junior-'+y,f:'j'+y,y,src:'justoncemore'+y+(y===1980?'':'heri')}))}];
+const ALL=SET.flatMap(g=>g.books.map(b=>Object.assign(b,{school:g.school,title:b.title||g.title,label:b.label||String(b.y),set:g.k}))),BY=Object.fromEntries(ALL.map(b=>[b.id,b]));
+const PH=1500;                           // page heights are all worked out from widths at this height
+// books.json, per file name: n pages, k pages per image, c columns per image, w page widths, s column widths, num printed page numbers, a uploaded strips (else p/)
+let BOOK=null;const bookP=fetch('books.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{for(const b of ALL)Object.assign(b,a[b.f]);BOOK=BY});
+const strip=(b,q)=>`${b.a?'a':'p'}/${b.f}-${String(q).padStart(2,'0')}.webp`;
+
+/* ---------- home ---------- */
+const cover=(b,i)=>`<li><a href="#${b.id}"><img src="c/${b.f}.webp" alt="Cover of the ${b.label} ${b.set==='heritage'?'Lantern':esc(b.school)+' yearbook'}" width="300" height="400"${i>9||b.set!=='heritage'?' loading="lazy"':''}><span class="yr">${b.label}</span>${b.set==='heritage'&&THEME[b.y]?`<small>${esc(THEME[b.y])}</small>`:''}</a></li>`;
+$('wall').innerHTML=SET[0].books.map(cover).join('');
+$('sch').innerHTML=SET.slice(1).map(g=>`<div class="shelf"><h3>${g.school}<span>${g.k==='monroeville'?'Echo, The Cub and The Viking':g.title}</span></h3><ul class="books">${g.books.map(cover).join('')}</ul></div>`).join('');
+$('try').insertAdjacentHTML('beforeend',['Homecoming','Marching band','Wrestling','FFA','Prom'].map(t=>`<button type="button">${t}</button>`).join(''));
+
+/* ---------- search ---------- */
+const TX={},norm=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');
+const text=f=>TX[f]??=fetch(`t/${f}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete TX[f];throw e});
+const toks=q=>q.split(/\s+/).map(norm).filter(Boolean);
+function match(page,T){                  // -> {near, at:[word indexes]} or null
+ const flat=page.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g,'');
+ const tight=flat.replace(/ /g,'');
+ if(!T.every(t=>tight.includes(t)))return null;
+ const raw=page.split(' '),w=raw.map(norm),pos=T.map(()=>[]);
+ for(let i=0;i<w.length;i++)for(let k=0;k<T.length;k++){
+  const t=T[k],ok=s=>t.length<3?s===t:s.startsWith(t);
+  if(ok(w[i]))pos[k].push([i]);
+  else if(/[-¬]$/.test(raw[i])&&w[i+1]&&t.length>w[i].length&&ok(w[i]+w[i+1]))pos[k].push([i,i+1]);
+ }
+ if(pos.some(p=>!p.length))return null;
+ if(T.length===1)return{near:true,at:pos[0].flat()};
+ const near=new Set;
+ for(const a of pos[0]){const run=[...a];
+  if(pos.slice(1).every((p,k)=>{const h=p.find(b=>b[0]!==a[0]&&Math.abs(b[0]-a[0])<=k+2);if(h)run.push(...h);return h}))run.forEach(i=>near.add(i))}
+ return near.size?{near:true,at:[...near].sort((a,b)=>a-b)}:{near:false,at:pos.flat(2)};
+}
+const pname=(b,i)=>b.num[i]?'Page '+b.num[i]:i===0?'Cover':i===b.n-1?'Back cover':'Image '+(i+1);
+function snip(page,at){
+ const w=page.split(' '),s=new Set(at),c=at[0],a=Math.max(0,c-6),z=Math.min(w.length,c+12);
+ return(a?'… ':'')+w.slice(a,z).map((x,i)=>s.has(a+i)?`<mark>${esc(x)}</mark>`:esc(x)).join(' ')+(z<w.length?' …':'');
+}
+let run=0,rows=[],lastQ='';
+async function search(q,stay){
+ q=q.trim();const T=toks(q),me=++run;lastQ=q;
+ if(!T.length||T.join('').length<2){show(false);if(view==='#search')up('#all');return}
+ show(true);if(!stay){if(view!=='#search'){location.hash='search';put({up:view});view='#search'}put({q})}
+ $('rl').innerHTML='';$('rn').textContent='';let n=0;
+ const tick=()=>me===run&&($('rt').textContent=`Searching ${n} of ${ALL.length} books`);tick();
+ let bad=0;
+ const got=await Promise.all(ALL.map(async b=>{try{return[b,await text(b.f)]}catch{bad++;return[b,[]]}finally{n++;tick()}}));
+ try{await bookP}catch{}
+ if(me!==run)return;
+ if(!BOOK){$('rt').textContent='The yearbooks did not load';$('rn').textContent='Check your connection and reload the page.';return}
+ const near=[],far=[];
+ for(const[b,P]of got)P.forEach((p,i)=>{const m=match(p,T);if(m)(m.near?near:far).push({b,i,p,at:m.at})});
+ const use=near.length?near:far;rows=use;
+ const by=ALL.map(b=>[b,use.filter(h=>h.b===b)]).filter(g=>g[1].length);
+ $('rt').textContent=use.length?`“${q}” is on ${use.length} page${use.length>1?'s':''} in ${by.length} book${by.length>1?'s':''}`:`Nothing found for “${q}”`;
+ $('rn').textContent=(bad?`${bad} book${bad>1?'s':''} did not load, so some matches may be missing. `:'')+(!use.length?'Try a last name on its own, or fewer letters. A computer read the text from the scans, so some names were misread.':!near.length?'These pages have all of the words, but not side by side.':T.length>1&&far.length?`Another ${far.length} page${far.length>1?'s have':' has'} the words apart from each other. Search the last name alone to see those.`:'A computer read the text from the scans, so a few names may be missed or misread.');
+ const hit=h=>`<a class="hit" href="#${h.b.id}-p${h.i+1}"><b>${pname(h.b,h.i)}</b><span>${snip(h.p,h.at)}</span></a>`;
+ $('rl').innerHTML=by.map(([b,l])=>`<div class="grp"><a href="#${b.id}" tabindex="-1" aria-hidden="true"><img src="c/${b.f}.webp" alt=""></a><div><h3>${b.label}${b.set==='heritage'?'':` <small>${esc(b.school)}</small>`}</h3>${l.slice(0,6).map(hit).join('')}${l.length>6?`<button class="txt" type="button" data-y="${b.id}">Show all ${l.length} pages in this book</button>`:''}</div></div>`).join('');
+ $('rl').onclick=e=>{const b=e.target.closest('[data-y]');if(b){const l=by.find(g=>g[0].id===b.dataset.y)[1];b.insertAdjacentHTML('beforebegin',l.slice(6).map(hit).join(''));const f=b.previousElementSibling;b.remove();f?.parentElement.querySelectorAll('.hit')[6]?.focus()}};
+}
+function show(r){$('res').hidden=!r;$('wall').hidden=$('before').hidden=$('jb').parentElement.hidden=r}
+let tm;
+$('q').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>search($('q').value),$('q').value?350:0)});
+$('sf').addEventListener('submit',e=>{e.preventDefault();clearTimeout(tm);search($('q').value)});
+$('try').addEventListener('click',e=>{if(e.target.tagName==='BUTTON'){$('q').value=e.target.textContent;search($('q').value)}});
+$('clr').addEventListener('click',()=>{clearTimeout(tm);up('#all')});
+addEventListener('claude:export',e=>{if(!$('res').hidden)e.detail.setRows('#rl',rows.map(h=>({School:h.b.school,Year:h.b.label,Page:pname(h.b,h.i),Text:h.p})))});
+
+/* ---------- reader ---------- */
+const trk=$('trk'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+let cur=null,at=0,two=false,sps=[],zoom=1,rot=0,hl=null,homeY=0,aim=null,aimT=0;
+const spOf=i=>two?Math.ceil(i/2):i,pagesOf=s=>two?(s?[2*s-1,2*s].filter(i=>i<cur.n):[0]):[s];
+function open(id,i){
+ const fresh=!cur||cur.id!==id;
+ if($('rd').hidden){homeY=scrollY;$('home').hidden=true;$('rd').hidden=false}
+ if(fresh){cur=BOOK[id];$('rh').textContent=(cur.set==='heritage'?'':cur.school.replace(/ (High School|Junior High)$/,(m,x)=>x==='Junior High'?' Jr. High':'')+' ')+cur.label;$('src').href=IA+cur.src;const nt=NOTE[cur.f];$('note').hidden=!nt;$('note').textContent=nt||'';
+  $('rng').max=cur.n-1;hl=null;rot=0;$('bn').textContent='';$('mv').hidden=true;setZoom(1,true);trk.innerHTML='';sps=[];
+  $('bq').value=lastQ&&!$('res').hidden?lastQ:'';}
+ $('bkt').textContent=dest()==='#search'?'Results':'All years';$('bk').href=dest();
+ document.title=`${cur.title} ${cur.label} | Heritage High School yearbooks`;
+ at=Math.min(Math.max(i,0),cur.n-1);layout(true);
+ if(fresh&&$('bq').value)inBook(false);
+ trk.focus({preventScroll:true});
+}
+function close(){
+ if($('rd').hidden)return;const id=cur?.id;$('rd').hidden=true;$('home').hidden=false;cur=null;trk.innerHTML='';sps=[];
+ document.title='Heritage High School yearbooks';scrollTo(0,homeY);
+ if($('res').hidden)document.querySelector(`.books a[href="#${id}"]`)?.focus({preventScroll:true});
+}
+function layout(force){
+ if(!cur)return;const W=trk.clientWidth,H=trk.clientHeight;if(!W||!H)return;
+ const t=W>H*1.05&&W>640;
+ if(force||t!==two||!sps.length){two=t;const n=spOf(cur.n-1)+1;
+  if(sps.length!==n){trk.innerHTML='<div class="sp"></div>'.repeat(n);sps=[...trk.children]}else sps.forEach(s=>s.innerHTML='')}
+ else sps.forEach(s=>s.innerHTML='');
+ jump(spOf(at),'instant');paint();
+}
+// aim is the spread a button or key is heading for, so that scroll events on the way there don't change the page
+function jump(s,how){aim=s;clearTimeout(aimT);trk.scrollTo({left:s*trk.clientWidth,behavior:how});aimT=setTimeout(settle,how==='smooth'?1500:120)}
+function settle(){clearTimeout(aimT);if(aim===null||!cur)return;const x=aim*trk.clientWidth;if(Math.abs(trk.scrollLeft-x)>1)trk.scrollTo({left:x,behavior:'instant'});aimT=setTimeout(()=>aim=null,60)}
+function paint(){
+ const s=spOf(at);
+ sps.forEach((el,k)=>{const near=Math.abs(k-s)<=1;if(near&&!el.firstChild)fill(el,k);else if(!near&&el.firstChild)el.innerHTML=''});
+ const ps=pagesOf(s),nums=ps.map(i=>cur.num[i]).filter(Boolean);
+ $('lab').textContent=nums.length?(nums.length>1?`Pages ${nums[0]}–${nums[1]}`:`Page ${nums[0]}`):ps[0]===0?'Front cover':ps.at(-1)===cur.n-1?'Back cover':`Image ${ps[0]+1} of ${cur.n}`;
+ $('rng').value=at;$('rng').setAttribute('aria-valuetext',$('lab').textContent);
+ $('pv').disabled=s===0;$('nx').disabled=s===sps.length-1;
+}
+function fill(el,k){
+ const ps=pagesOf(k),W=trk.clientWidth-20,H=trk.clientHeight-20,sum=ps.reduce((a,i)=>a+cur.w[i],0);
+ const side=rot%180,h=(side?Math.min(W,H*PH/sum):Math.min(H,W*PH/sum))*zoom,w=h*sum/PH;
+ const rw=document.createElement('div'),pr=document.createElement('div');rw.className='rw';pr.className='pr';
+ rw.style.cssText=side?`width:${h}px;height:${w}px`:`width:${w}px;height:${h}px`;
+ pr.style.cssText=`width:${w}px;height:${h}px;transform:translate(-50%,-50%) rotate(${rot}deg)`;
+ for(const i of ps){
+  const g=document.createElement('div'),j=i%cur.k,q=i/cur.k|0,c=cur.c||1;g.className='pg';
+  g.style.cssText=`height:${h}px;width:${h*cur.w[i]/PH}px`;
+  const m=new Image;m.alt=`${cur.label} ${cur.title}, ${pname(cur,i).toLowerCase()}`;m.draggable=false;
+  m.style.cssText=`width:${c*cur.s[q]/cur.w[i]*100}%;left:${-(j%c)*cur.s[q]/cur.w[i]*100}%;top:${-(j/c|0)*h}px`;
+  m.onload=()=>m.classList.add('ok');
+  m.onerror=()=>{const p=document.createElement('p');p.textContent='This page did not load. Turn away and back to try again.';g.append(p)};
+  m.src=strip(cur,q);g.append(m);
+  for(const b of hl?.box?.[i]||[]){const u=document.createElement('i');u.style.cssText=`left:${b[0]/10-.3}%;top:${b[1]/10-.2}%;width:${b[2]/10+.6}%;height:${b[3]/10+.4}%`;g.append(u)}
+  pr.append(g);
+ }
+ rw.append(pr);el.replaceChildren(rw);
+}
+function setHash(){put({},`#${cur.id}${at?'-p'+(at+1):''}`)}
+function go(i,smooth){
+ if(!cur)return;i=Math.min(Math.max(i,0),cur.n-1);const s=spOf(i),d=Math.abs(s-spOf(at));at=i;paint();setHash();
+ if(zoom>1)sps[s].scrollTo(0,0);
+ jump(s,smooth&&d<3&&aim===null&&!calm.matches&&zoom===1?'smooth':'instant');
+}
+const turn=d=>{const s=spOf(at)+d;if(s>=0&&s<sps.length)go(pagesOf(s)[0],true)};
+let raf=0;
+trk.addEventListener('scroll',()=>{if(raf||!cur)return;raf=requestAnimationFrame(()=>{raf=0;if(!cur)return;if(aim!==null){if(Math.abs(trk.scrollLeft-aim*trk.clientWidth)<2)settle();return}const s=Math.round(trk.scrollLeft/trk.clientWidth);if(s!==spOf(at)&&s<sps.length){at=pagesOf(s)[0];paint();setHash()}})});
+function setZoom(z,quiet){
+ zoom=z;trk.classList.toggle('z',z>1);$('zm').setAttribute('aria-pressed',z>1);$('zt').textContent=z>1?'Fit page':'Zoom';
+ if(!quiet&&cur){sps.forEach(s=>s.innerHTML='');jump(spOf(at),'instant');paint()}
+}
+function zoomAt(fx,fy){
+ if(zoom>1){setZoom(1);return}
+ const el=sps[spOf(at)],r=el.firstChild.getBoundingClientRect();const rx=(fx-r.left)/r.width,ry=(fy-r.top)/r.height;
+ setZoom(trk.clientWidth<640?2.6:2.2);
+ const p=el.firstChild;el.scrollTo(p.offsetWidth*rx-el.clientWidth/2,p.offsetHeight*ry-el.clientHeight/2);
+}
+$('zm').addEventListener('click',()=>{const r=trk.getBoundingClientRect();zoomAt(r.left+r.width/2,r.top)});
+$('ro').addEventListener('click',()=>{rot=(rot+90)%360;layout(true)});
+trk.addEventListener('dblclick',e=>zoomAt(e.clientX,e.clientY));
+let dr=null;
+trk.addEventListener('pointerdown',e=>{if(zoom>1&&e.pointerType==='mouse'&&e.button===0){const el=sps[spOf(at)];dr={el,x:e.clientX,y:e.clientY,l:el.scrollLeft,t:el.scrollTop};el.classList.add('drag');trk.setPointerCapture(e.pointerId)}});
+trk.addEventListener('pointermove',e=>{if(dr)dr.el.scrollTo(dr.l-e.clientX+dr.x,dr.t-e.clientY+dr.y)});
+for(const v of['pointerup','pointercancel'])trk.addEventListener(v,()=>{dr?.el.classList.remove('drag');dr=null});
+for(const v of['touchstart','wheel'])trk.addEventListener(v,()=>{if(zoom===1){clearTimeout(aimT);aim=null}},{passive:true});
+$('pv').addEventListener('click',()=>turn(-1));$('nx').addEventListener('click',()=>turn(1));
+$('rng').addEventListener('input',e=>go(+e.target.value));
+addEventListener('keydown',e=>{
+ if($('rd').hidden||e.target.matches('input')||e.metaKey||e.ctrlKey||e.altKey)return;
+ const k=e.key;
+ if(k==='ArrowRight'||k==='PageDown')turn(1);else if(k==='ArrowLeft'||k==='PageUp')turn(-1);
+ else if(k==='Home')go(0);else if(k==='End')go(cur.n-1);
+ else if(k==='Escape'){if(zoom>1)setZoom(1);else up(dest())}else return;
+ e.preventDefault();
+});
+async function inBook(jump){
+ const T=toks($('bq').value),b=cur;$('mv').hidden=true;
+ if(!T.length||T.join('').length<2){hl=null;$('bn').textContent='';layout(true);return}
+ $('bn').textContent='Searching';
+ try{
+  const[P,B]=await Promise.all([text(b.f),fetch(`w/${b.f}.json`).then(r=>r.json())]);if(cur!==b)return;
+  let H=P.map((p,i)=>({i,m:match(p,T)})).filter(h=>h.m);const nr=H.filter(h=>h.m.near);if(nr.length)H=nr;
+  hl={pages:H.map(h=>h.i),box:{}};
+  for(const h of H)hl.box[h.i]=h.m.at.map(k=>B[h.i].slice(k*4,k*4+4)).filter(x=>x.length===4);
+  $('bn').textContent=H.length?`${H.length} page${H.length>1?'s':''}`:'No matches';$('mv').hidden=!H.length;
+  if(jump&&H.length&&!pagesOf(spOf(at)).some(i=>hl.box[i]))at=H.find(h=>h.i>=at)?.i??H[0].i;
+  layout(true);setHash();
+ }catch{if(cur===b)$('bn').textContent='Search did not load'}
+}
+$('in').addEventListener('submit',e=>{e.preventDefault();inBook(true);trk.focus({preventScroll:true})});
+$('bpv').addEventListener('click',()=>{const first=pagesOf(spOf(at))[0];go(hl.pages.filter(i=>i<first).at(-1)??hl.pages.at(-1),true)});
+$('bnx').addEventListener('click',()=>{const last=pagesOf(spOf(at)).at(-1);go(hl.pages.find(i=>i>last)??hl.pages[0],true)});
+$('bq').addEventListener('input',()=>{$('mv').hidden=true;$('bn').textContent='';if(!$('bq').value&&hl)inBook(false)});
+new ResizeObserver(()=>layout(false)).observe(trk);
+
+/* ---------- routing ---------- */
+// Covers, results and each book are steps in the browser's history. history.state holds
+// up: the view this one was opened from, and q: the search text. A Back button on the page
+// steps back when that leads to the right view, so it and the browser's Back never disagree.
+let view,step=0;
+function put(o,h){try{history.replaceState({...history.state,...o},'',h)}catch{}}
+function up(h){
+ if(history.state?.up!==h){location.hash=h;return}
+ const n=step;history.back();setTimeout(()=>{if(step===n)location.hash=h},600);
+}
+const dest=()=>!$('res').hidden||history.state?.up==='#search'?'#search':'#all';
+async function route(){
+ step++;
+ const m=/^#(\d{4}|[a-z]+-\d{4})(?:-p?(\d+))?$/.exec(location.hash),b=m&&BY[m[1]];
+ const from=view;view=b?b.id:location.hash==='#search'?'#search':'#all';
+ if(history.state?.up===undefined)put({up:from||''});
+ if(view==='#search'){
+  const q=history.state?.q||lastQ;
+  if(q){if($('res').hidden){$('q').value=q;search(q,true)}put({q});close();return}
+  view='#all';put({},'#all');
+ }
+ if(!b){
+  const r=!$('res').hidden;if(r){run++;lastQ='';$('q').value='';$('rl').innerHTML='';show(false)}
+  close();if(r)scrollTo(0,0);
+  if(location.hash==='#before')$('before').scrollIntoView();return;
+ }
+ try{await bookP}catch{$('home').hidden=false;show(true);$('rt').textContent='The yearbooks did not load';$('rn').textContent='Check your connection and reload the page.';return}
+ if(view===b.id)open(b.id,m[2]?m[2]-1:0);
+}
+$('bk').addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();up(dest())});
+addEventListener('hashchange',route);
+$('jb').addEventListener('click',e=>{e.preventDefault();$('before').scrollIntoView({behavior:calm.matches?'auto':'smooth'})});
+const hot=window.claude?.hot;hot?.snapshot(()=>({q:$('q').value}));
+const start=d=>{if(d?.q){$('q').value=d.q;search(d.q,/^#(search$|.*\d{4})/.test(location.hash))}route()};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
